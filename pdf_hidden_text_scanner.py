@@ -348,8 +348,16 @@ def print_terminal_metrics(
     if any("covered_by_later_page_object" in finding.reasons for finding in findings_list):
         print(
             colorize(
-                '"Covered by a later page object" was the reason for one or more finding. '
-                "Manual review strongly advised before cleaning.",
+                '"Covered by a later page object" was the reason for one or more findings. '
+                "Manual review advised before cleaning.",
+                COLOR_ORANGE_BOLD,
+            )
+        )
+    if any("invisible_unicode_formatting" in finding.reasons for finding in findings_list):
+        print(
+            colorize(
+                '"Invisible or directional Unicode formatting" was the reason for one or more findings. '
+                "Manual review advised before cleaning.",
                 COLOR_ORANGE_BOLD,
             )
         )

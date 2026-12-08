@@ -282,7 +282,7 @@ The scanner checks a PDF and displays suspicious findings in the terminal. When 
    - **Document risk score** and **Suspicious span percentage** labels are bold bright white.
    - The percentage values are coloured by level: green below 20%, yellow from 20% up to but not including 40%, orange from 40% up to but not including 70%, and red at 70% or higher.
    - If the scan finds nothing, a green `No scanner findings detected.` message is printed.
-   - If one or more findings include the reason `Covered by a later page object`, a bold orange advisory appears under the span percentage: manual review is strongly advised before cleaning.
+   - If one or more findings include the reason `Covered by a later page object` or `Invisible or directional Unicode formatting`, a matching bold orange advisory appears under the span percentage: manual review is advised before cleaning.
 7. If suspicious findings were detected, look for the generated report beside the PDF. The default name is:
 
    ```text
@@ -556,7 +556,7 @@ For ordinary page text, it combines several kinds of evidence, including:
 
 Each finding receives a heuristic score based on the evidence signals that apply to it. The **Document risk score** is the highest individual finding score in the document; it is not a calibrated probability that the PDF is malicious. The **Suspicious span percentage** is the number of flagged text units divided by the total extracted text units, expressed as a percentage. It is a measure of how many extracted units were flagged, not the percentage of page area or characters that are suspicious.
 
-During analysis, an interactive terminal shows a coloured progress bar that advances through the page passes. After analysis, the scanner prints a bordered findings table and copy-ready flagged text when findings exist, then a blank-separated blue `Verdict` block with the two metrics. Percentage values use a green / yellow / orange / red scale. A clean scan prints green `No scanner findings detected.` If any finding includes `Covered by a later page object`, a bold orange advisory is printed under the span percentage. Colours are omitted when output is not a terminal, or when `NO_COLOR` is set; `FORCE_COLOR` can force colour on.
+During analysis, an interactive terminal shows a coloured progress bar that advances through the page passes. After analysis, the scanner prints a bordered findings table and copy-ready flagged text when findings exist, then a blank-separated blue `Verdict` block with the two metrics. Percentage values use a green / yellow / orange / red scale. A clean scan prints green `No scanner findings detected.` If any finding includes `Covered by a later page object` or `Invisible or directional Unicode formatting`, a matching bold orange advisory is printed under the span percentage. Colours are omitted when output is not a terminal, or when `NO_COLOR` is set; `FORCE_COLOR` can force colour on.
 
 When findings exist and report writing is enabled, the scanner also writes a detailed TXT report. A JSON report can be requested separately with `--report-json`. The source PDF is not modified.
 
